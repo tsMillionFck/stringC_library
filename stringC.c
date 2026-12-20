@@ -27,3 +27,17 @@ size_t strlen_c(const char *s) {
 
   return size;
 }
+
+char *strcat_c(char *s1, const char *s2) {
+  int len = strlen_c(s1); // to get to null character
+  char *p1;
+  const char *p2 = s2;
+
+  for (p1 = s1 + len; *p2 != '\0'; p1++) {
+    *p1 = *p2;
+    p2++;
+  }
+
+  *p1 = '\0';
+  return s1;
+}

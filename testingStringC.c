@@ -9,5 +9,6 @@ int main() {
   int size = strlen_c(str2);
   printf("\nThe Size of STR2 is %d & STR1 is %zu", size, strlen_c(str1));
 
+  printf("\n%s", strcat_c(str1, str2));
   return 0;
 }
