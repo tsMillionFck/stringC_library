@@ -15,3 +15,15 @@ char *strcpy_c(char *destination, const char *source) {
   *pD = '\0';
   return destination;
 }
+
+size_t strlen_c(const char *s) {
+
+  size_t size = 0;
+  const char *p;
+
+  for (p = s; *p != '\0'; p++) {
+    size++;
+  }
+
+  return size;
+}

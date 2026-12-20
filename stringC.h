@@ -1,6 +1,11 @@
 #ifndef STING_C_H
 #define STING_C_H
+#include "stdlib.h"
 
-char *strcpy_c(char *destination, const char *source);
+char *strcpy_c(char *destination,
+               const char *source); // Copies each character in souce to
+                                    // destination till NULL CHARACTER
+size_t strlen_c(const char *s); // Gives the number of character in a string
+                                // without counting NULL CHARACTER
 
 #endif
