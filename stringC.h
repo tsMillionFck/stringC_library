@@ -9,6 +9,7 @@ size_t strlen_c(const char *s);     // Gives the number of character in a string
 // without counting NULL CHARACTER
 
 char *strcat_c(char *s1, const char *s2); // Appends s2 to s1
+char *strncat_c(char *s1, const char *s2, size_t n);
 
 int strcmp_c(const char *s1, const char *s2); // Compares two strings
 

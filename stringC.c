@@ -66,6 +66,23 @@ int strcmp_c(const char *s1, const char *s2) {
   return 0;
 }
 
+char *strncat_c(
+    char *s1, const char *s2,
+    size_t n) { // s1[6] = Ta, s2[100] = runsal;  n = 3, p1 = T but p1 = s2 +
+                // len, then p1 = a
+                // p1 <= s1(1000) + len(2*1) + n(3*1) = 1005(int)
+  char *p1;
+  const char *p2;
+  int len = strlen_c(s1);
+
+  for (p1 = s1 + len, p2 = s2; p1 <= s1 + len + n - 1; p1++, p2++) {
+    *p1 = *p2;
+  }
+
+  *p1 = '\0';
+  return s1;
+}
+
 const char *strchr_c(const char *s1, int ch) {
   const char *p1;
 
