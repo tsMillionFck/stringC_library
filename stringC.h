@@ -10,6 +10,10 @@ size_t strlen_c(const char *s);     // Gives the number of character in a string
 
 char *strcat_c(char *s1, const char *s2); // Appends s2 to s1
 
-int strcmp_c(const char *s1, const char *s2);
+int strcmp_c(const char *s1, const char *s2); // Compares two strings
+
+const char *strchr_c(const char *s1,
+                     int ch); // Return a pointer of the location of
+                              // first accurance of the character in string
 
 #endif

@@ -65,3 +65,15 @@ int strcmp_c(const char *s1, const char *s2) {
 
   return 0;
 }
+
+const char *strchr_c(const char *s1, int ch) {
+  const char *p1;
+
+  for (p1 = s1; *p1 != '\0'; p1++) {
+    if ((int)*p1 == ch) {
+      return p1;
+    }
+  }
+
+  return NULL;
+}
