@@ -41,3 +41,27 @@ char *strcat_c(char *s1, const char *s2) {
   *p1 = '\0';
   return s1;
 }
+
+int strcmp_c(const char *s1, const char *s2) {
+  const char *p1;
+  const char *p2;
+
+  for (p1 = s1, p2 = s2; *p1 != '\0'; p1++, p2++) {
+
+    if (*p2 == '\0') {
+      return 1;
+    }
+
+    if ((int)*p1 > (int)*p2) {
+      return 1;
+    } else if ((int)*p1 < (int)*p2) {
+      return -1;
+    }
+  }
+
+  if (*p1 == '\0' && *p2 == '\0') {
+    return 0;
+  }
+
+  return 0;
+}

@@ -10,4 +10,6 @@ size_t strlen_c(const char *s);     // Gives the number of character in a string
 
 char *strcat_c(char *s1, const char *s2); // Appends s2 to s1
 
+int strcmp_c(const char *s1, const char *s2);
+
 #endif
