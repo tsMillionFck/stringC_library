@@ -52,15 +52,15 @@ int strcmp_c(const char *s1, const char *s2) {
       return 1;
     }
 
-    if ((int)*p1 > (int)*p2) {
+    if ((unsigned char)*p1 > (unsigned char)*p2) {
       return 1;
-    } else if ((int)*p1 < (int)*p2) {
+    } else if ((unsigned char)*p1 < (unsigned char)*p2) {
       return -1;
     }
   }
 
-  if (*p1 == '\0' && *p2 == '\0') {
-    return 0;
+  if (*p1 == '\0' && *p2 != '\0') {
+    return -1;
   }
 
   return 0;
@@ -75,7 +75,14 @@ char *strncat_c(
   const char *p2;
   int len = strlen_c(s1);
 
-  for (p1 = s1 + len, p2 = s2; p1 <= s1 + len + n - 1; p1++, p2++) {
+  if (n == 0) {
+    return s1;
+  }
+
+  for (p1 = s1 + len, p2 = s2; (p1 <= s1 + len + n - 1); p1++, p2++) {
+    if (*p2 == '\0') {
+      break;
+    }
     *p1 = *p2;
   }
 
@@ -90,6 +97,10 @@ const char *strchr_c(const char *s1, int ch) {
     if ((int)*p1 == ch) {
       return p1;
     }
+  }
+
+  if (ch == '\0') {
+    return p1;
   }
 
   return NULL;
